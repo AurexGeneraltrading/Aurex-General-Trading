@@ -65,7 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "\nCategory: " + data.get("category") +
         "\n\nRequirement:\n" + data.get("message")
       );
-      window.location.href = "mailto:sales@aurexgeneraltrading.com?subject=" + subject + "&body=" + body;
+      const message = decodeURIComponent(body).replaceAll("+", " ");
+      const whatsappText = encodeURIComponent("Hello AUREX, I would like to request a quotation.\n\n" + message);
+      window.location.href = "https://wa.me/971542528907?text=" + whatsappText;
     });
   }
 });
